@@ -11,10 +11,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Tests
+      - name: Browsers
         run: |
           mkdir -p "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
           npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.62.1
           npx playwright install --with-deps chromium webkit
-          node "$GITHUB_WORKSPACE/tests/rules.mjs"
-          node "$GITHUB_WORKSPACE/tests/run.mjs"
+      - name: Every rule
+        run: cd "$RUNNER_TEMP/browser" && node "$GITHUB_WORKSPACE/tests/rules.mjs"
+      - name: The whole check
+        if: always()
+        run: cd "$RUNNER_TEMP/browser" && node "$GITHUB_WORKSPACE/tests/run.mjs"
