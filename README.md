@@ -6,18 +6,24 @@ Ask an AI if a screen looks right and it usually says yes. A button 14px off cen
 below the edge of a tablet: they all pass as "looks good". `layout-check` opens every page of your web app at real device
 sizes, measures where everything is, and hands your agent a list with a picture of each fault.
 
-![Three findings, each ringed in red: a long name cut off, the word Save off center in its button, and a menu that opens past the bottom of the screen](docs/findings.png)
+![Three phone screens of a made-up bike shop, each with a red ring around a fault: a long name cut off, the word Save too far right in its button, and a menu that opens past the bottom of the screen](docs/finds.png)
+
+*A made-up bike shop on a phone. The red rings are drawn by the check.*
 
 Works with Claude Code and other agents that read [Agent Skills](https://agentskills.io/specification). The script also
 runs on its own.
 
-## Does it use AI to read the screenshots?
+## How does it know?
 
-In two separate steps, on purpose:
+It asks the browser where everything is, and does the math. This button has 35px of space on the left of the word and 7px on
+the right, so the word sits 14px too far right:
 
-1. **Finding: no AI.** A script asks the browser for the position and size of everything on the page and compares the
-   numbers. Middle of the word against middle of the button. Right edge of the button against the edge of the screen. The
-   same page always gives the same answer, and it needs no screenshots to compare with.
+<img src="docs/measures.png" width="560" alt="The Save button enlarged. Found: 35px on the left, 7px on the right. Fixed: 19px on both sides">
+
+**Does it use AI to read the screenshots?** Not to find things. There are two separate steps, on purpose:
+
+1. **Finding: no AI.** A script compares numbers. The same page always gives the same answer, and it needs no approved
+   screenshots to compare with.
 2. **Judging: your agent.** It opens the picture of each finding, tells real faults from things done on purpose, then looks
    over every page for what no rule can know, such as taste, wording and meaning.
 
@@ -28,12 +34,34 @@ In two separate steps, on purpose:
   iPad and iPhone sizes run in Safari's engine.
 - **Tries very long names.** The first row of each list gets a 35-letter name. Most layouts only break on real data.
 - **Opens things** (`--open`): menus, pop-ups and tabs, and the buttons inside them.
-- **Changes nothing.** Every request that isn't a plain read is stopped before it leaves the browser.
+- **Stops saves.** Every request that isn't a plain read is stopped before it leaves the browser (two exceptions below).
 - **Says what it didn't check.** A page behind a sign-in is never reported as clean.
 - **Tests itself on your app** (`selftest`): breaks your pages on purpose, in the browser only, and tells you how many of
   those faults it noticed.
 
+## What you get
+
+A list, worst first. Each line says what is wrong, by how much, on which screens and on which page:
+
+```
+!! text-cut | Maximiliana Vandenberghe-Whittington | 141px of it is hidden | laptop,phone,ipad-wide | /rentals
+!! popup-past-screen | Merge two customers Show old customers | out of reach | laptop,phone,ipad-wide | /customers | after: More
+ ! off-center | Save | 14px too far right | laptop,phone,ipad-wide | /settings
+NOT CLEAN: 2 broken, 1 untidy, 0 ignored · 15 screens, 21 things opened · 27s
+```
+
+A ringed picture of each finding, and one sheet per screen size with every page side by side, for your agent (and you) to
+look over:
+
+![A sheet with five phone screens of the bike shop side by side: today, customers, rentals, settings and one customer](docs/sheet.png)
+
 ## The 25 rules
+
+Six of them, found and fixed:
+
+![Six faults, each ringed in red beside its fixed version: a button out of sight, words on top of words, a circle squashed into an oval, one field lower than the other, a code broken over two lines, and two buttons with different heights](docs/rules.png)
+
+All of them:
 
 | Can't be read or reached | Works, but looks wrong |
 |---|---|
@@ -96,7 +124,7 @@ a page with the fault and a page without it in the tests. How that was measured,
 **What it can't see:** taste, color, wrong words, content that jumps while it loads, drawings on a canvas, and anything
 inside an iframe or a closed web component. "Clean" means "none of these 25 rules found anything", not "perfect".
 
-**Use a test site.** Saves over a WebSocket, or apps that save with a plain GET, are not stopped.
+**Use a test site.** Two kinds of saves are not stopped: over a WebSocket, and apps that save with a plain GET.
 
 ## Other tools
 

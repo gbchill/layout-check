@@ -215,8 +215,8 @@ async function sheets(browser, sizes, shots) {
   for (const size of sizes) {
     const mine = shots.filter((s) => s.size === size), w = mine[0]?.width < 500 ? 300 : 620, cols = w === 300 ? 6 : 3, per = cols * 3
     for (let n = 0; n < mine.length; n += per) {
-      const page = await browser.newPage({ viewport: { width: cols * (w + 12) + 12, height: 800 } })
-      await page.setContent(`<body style="margin:0;background:#808;font:14px sans-serif;color:#fff;display:flex;flex-wrap:wrap;gap:12px;padding:12px">${mine.slice(n, n + per).map((s) => `<div style="width:${w}px"><div style="padding:2px 0 4px">${s.path.replace(/[<&]/g, '')}</div><img style="width:100%;display:block" src="data:image/png;base64,${readFileSync(join(OUT, s.file)).toString('base64')}"></div>`).join('')}`)
+      const page = await browser.newPage({ viewport: { width: Math.min(cols, mine.length) * (w + 12) + 12, height: 100 } })
+      await page.setContent(`<body style="margin:0;background:#6b706d;font:14px sans-serif;color:#fff;display:flex;flex-wrap:wrap;gap:12px;padding:12px">${mine.slice(n, n + per).map((s) => `<div style="width:${w}px"><div style="padding:2px 0 4px">${s.path.replace(/[<&]/g, '')}</div><img style="width:100%;display:block" src="data:image/png;base64,${readFileSync(join(OUT, s.file)).toString('base64')}"></div>`).join('')}`)
       const file = `sheets/${size}-${n / per + 1}.png`; await page.screenshot({ path: join(OUT, file), fullPage: true }); files.push(file); await page.close()
     }
   }
