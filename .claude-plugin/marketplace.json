@@ -1,0 +1,14 @@
+{
+  "name": "layout-check",
+  "description": "An agent skill that finds layout faults in web apps by measuring.",
+  "owner": {
+    "name": "layout-check contributors"
+  },
+  "plugins": [
+    {
+      "name": "layout-check",
+      "source": "./",
+      "description": "Finds layout faults by measuring, then has your agent look at the pictures."
+    }
+  ]
+}

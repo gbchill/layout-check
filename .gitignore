@@ -1,0 +1,4 @@
+.layout-check/
+node_modules/
+.DS_Store
+.claude/

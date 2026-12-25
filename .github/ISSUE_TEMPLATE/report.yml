@@ -1,0 +1,22 @@
+name: A missed fault or a false alarm
+description: The check missed something, or blamed something that is fine
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened?
+      options: [It missed a fault, It blamed something that is fine, It stopped or crashed, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: The smallest HTML that shows it
+      description: Made-up names and data only, please.
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: The line from the report, and the screen size

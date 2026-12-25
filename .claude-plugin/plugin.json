@@ -1,0 +1,11 @@
+{
+  "name": "layout-check",
+  "version": "0.1.0",
+  "description": "Measures every page of a web app at real device sizes and lists what is cut off, covered, squashed, uneven or off center.",
+  "license": "MIT",
+  "author": {
+    "name": "gbchill",
+    "url": "https://github.com/gbchill"
+  },
+  "repository": "https://github.com/gbchill/layout-check"
+}
